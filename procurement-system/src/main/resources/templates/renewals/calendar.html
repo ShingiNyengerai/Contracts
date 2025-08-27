@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{Fragments/fragment :: head(pageTitle='Renewal Calendar')}"></head>
+<body>
+
+<div th:replace="~{Fragments/fragment :: header}"></div>
+<div th:replace="~{Fragments/fragment :: sidebar}"></div>
+
+<main class="main-content" id="mainContent">
+    <div class="dashboard-container">
+        <div class="dashboard-content">
+            <h2>Renewal Calendar</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Contract Title</th>
+                        <th>End Date</th>
+                        <th>Days Until Renewal</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="contract : ${expiringContracts}">
+                        <td th:text="${contract.title}"></td>
+                        <td th:text="${contract.endDate}"></td>
+                        <td th:text="${#time.temporalAmount.between(T(java.time.LocalDate).now(), contract.endDate).getDays()}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{Fragments/fragment :: footer}"></div>
+<div th:replace="~{Fragments/fragment :: sidebar-script}"></div>
+
+</body>
+</html>

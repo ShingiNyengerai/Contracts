@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{Fragments/fragment :: head(pageTitle='Contract Templates')}"></head>
+<body>
+
+<div th:replace="~{Fragments/fragment :: header}"></div>
+<div th:replace="~{Fragments/fragment :: sidebar}"></div>
+
+<main class="main-content" id="mainContent">
+    <div class="dashboard-container">
+        <div class="dashboard-content">
+            <h2>Contract Templates</h2>
+            <a href="/authoring/templates/new" class="btn btn-primary mb-3">New Template</a>
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Template Name</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="template : ${templates}">
+                        <td th:text="${template.templateName}"></td>
+                        <td>
+                            <a th:href="@{/authoring/templates/{id}(id=${template.id})}">View</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{Fragments/fragment :: footer}"></div>
+<div th:replace="~{Fragments/fragment :: sidebar-script}"></div>
+
+</body>
+</html>

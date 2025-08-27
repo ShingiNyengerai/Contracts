@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{Fragments/fragment :: head(pageTitle='Contract Details')}"></head>
+<body>
+
+<div th:replace="~{Fragments/fragment :: header}"></div>
+<div th:replace="~{Fragments/fragment :: sidebar}"></div>
+
+<main class="main-content" id="mainContent">
+    <div class="dashboard-container">
+        <div class="dashboard-content">
+            <h2 th:text="${contract.title}"></h2>
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Contract Details</h5>
+                    <p><strong>Contract Number:</strong> <span th:text="${contract.contractNumber}"></span></p>
+                    <p><strong>Type:</strong> <span th:text="${contract.type}"></span></p>
+                    <p><strong>Start Date:</strong> <span th:text="${contract.startDate}"></span></p>
+                    <p><strong>End Date:</strong> <span th:text="${contract.endDate}"></span></p>
+                    <p><strong>Value:</strong> <span th:text="${contract.contractValue}"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{Fragments/fragment :: footer}"></div>
+<div th:replace="~{Fragments/fragment :: sidebar-script}"></div>
+
+</body>
+</html>
